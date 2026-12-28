@@ -164,8 +164,10 @@ have protected itself:
   recorder stores changes only, with gaps of up to 3 h when steady.
 - **Unknown is unknown.** Unavailable time is never counted as running or
   pausing. Zigbee and Tuya plugs can stay unavailable for up to 2 h after an HA
-  restart. Learning marks every `homeassistant_stop` as unknown, because the
-  recorder writes nothing while HA is down.
+  restart. Reading history marks every `homeassistant_stop` as unknown, because
+  the recorder writes nothing while HA is down. A crash or power cut leaves no stop
+  event: there the mark is the last state saved before the start that found the
+  previous recorder run unfinished.
 - **Sanity filter.** Readings above 3× the rating or 20 kW are dropped. The
   reference data has one of 34,359,738,368 W.
 - **Commanded or not.** A relay change caused by an HA service call carries the
