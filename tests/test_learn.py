@@ -9,6 +9,9 @@ from homeassistant.components.recorder import get_instance
 from homeassistant.components.recorder.db_schema import RecorderRuns, States, StatesMeta
 from homeassistant.components.recorder.util import session_scope
 from homeassistant.core import HomeAssistant
+from pytest_homeassistant_custom_component.components.recorder.common import (
+    async_wait_recording_done,
+)
 
 from custom_components.appliance_guard.detector import DeviceConfig, DeviceDetector, Profile
 from custom_components.appliance_guard.learn import async_load_readings, async_load_relay
@@ -69,7 +72,7 @@ async def test_a_crashed_run_the_recorder_has_not_closed_yet_counts(hass: HomeAs
 
 async def test_the_running_session_is_not_a_crash(hass: HomeAssistant):
     hass.states.async_set(POWER, "90")
-    await get_instance(hass).async_block_till_done()
+    await async_wait_recording_done(hass)
     readings = await async_load_readings(hass, POWER, 10)
     assert readings and all(w is not None for _, w in readings)
 
