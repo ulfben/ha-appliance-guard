@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026.12.0
+
+- Time Home Assistant was down after a crash or power cut no longer counts as the
+  appliance not starting. Only normal shutdowns were left out before.
+- A plug that comes back off after such a crash is now noticed as after a restart.
+
 ## 2026.11.6
 
 - Setup only calls a plug cycling when it has the 20 complete runs needed to
